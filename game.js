@@ -1585,8 +1585,12 @@
     }
   });
 
-  canvas.addEventListener('pointerdown', () => triggerJump());
+  canvas.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    triggerJump();
+  });
   canvas.addEventListener('pointerup', () => releaseJump());
+  canvas.addEventListener('pointercancel', () => releaseJump());
 
   btnStart.addEventListener('click', () => {
     if (state === 'paused') togglePause();
@@ -1607,6 +1611,7 @@
     triggerJump();
   });
   touchJump.addEventListener('pointerup', () => releaseJump());
+  touchJump.addEventListener('pointercancel', () => releaseJump());
 
   touchDuck.addEventListener('pointerdown', (e) => {
     e.preventDefault();
@@ -1616,6 +1621,9 @@
     keys.duckHeld = false;
   });
   touchDuck.addEventListener('pointerleave', () => {
+    keys.duckHeld = false;
+  });
+  touchDuck.addEventListener('pointercancel', () => {
     keys.duckHeld = false;
   });
 })();
