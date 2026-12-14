@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dino Dash — Endless Runner</title>
+  <link rel="stylesheet" href="style.css?v=4" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">ARCADE</span>
+        <h1>Dino Dash</h1>
+      </div>
+      <div class="controls-bar">
+        <div class="gem-bank-pill" title="Tus gemas acumuladas">
+          <span>💎</span>
+          <span id="gem-bank">0</span>
+        </div>
+        <button id="btn-themes" class="text-btn" title="Tienda de Temas y Skins (T)">
+          🎨 Temas
+        </button>
+        <button id="btn-sound" class="icon-btn" title="Silenciar / Activar sonido (M)" aria-label="Sonido">
+          🔊
+        </button>
+        <button id="btn-pause" class="icon-btn" title="Pausar (P)" aria-label="Pausa">
+          ⏸️
+        </button>
+      </div>
+    </header>
+
+    <section class="game-shell">
+      <div class="hud">
+        <div class="hud-left">
+          <div class="pill" id="powerup-pill" hidden>
+            <span id="powerup-icon">🛡️</span>
+            <span id="powerup-label">Escudo</span>
+            <div class="powerup-bar"><div id="powerup-fill"></div></div>
+          </div>
+          <div class="pill speed-pill">
+            <span>⚡</span>
+            <span id="speed-display">1.0x</span>
+          </div>
+          <div class="pill theme-pill" id="active-theme-pill">
+            <span id="active-theme-icon">🏜️</span>
+            <span id="active-theme-name">Clásico</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="score-box">
+            <span class="label">RÉCORD</span>
+            <span class="value" id="high-score">00000</span>
+          </div>
+          <div class="score-box current">
+            <span class="label">PUNTOS</span>
+            <span class="value" id="score">00000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="game" width="900" height="360"></canvas>
+
+        <!-- Start / Pause / Game Over Overlay -->
+        <div id="overlay" class="overlay">
+          <div class="card">
+            <div class="card-emoji" id="overlay-emoji">🦖</div>
+            <h2 id="overlay-title">Dino Dash</h2>
+            <p id="overlay-subtitle">
+              Salta obstáculos, esquiva enemigos y junta gemas.<br />
+              ¡Usa tus gemas en <strong>🎨 Temas</strong> para desbloquear skins y mundos!
+            </p>
+            <div id="final-stats" class="final-stats" hidden>
+              <div><span>Puntos</span><strong id="stat-score">0</strong></div>
+              <div><span>Gemas +</span><strong id="stat-gems">0</strong></div>
+              <div><span>Récord</span><strong id="stat-best">0</strong></div>
+            </div>
+            <div class="card-actions">
+              <button id="btn-start" class="primary-btn">Jugar ahora</button>
+              <button id="btn-open-themes-card" class="secondary-btn">🎨 Temas</button>
+            </div>
+            <div class="hints">
+              <span><kbd>Espacio</kbd> / <kbd>↑</kbd> Saltar (doble salto)</span>
+              <span><kbd>↓</kbd> Agacharse / Caer rápido</span>
+              <span><kbd>P</kbd> Pausa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile / Touch controls -->
+      <div class="touch-controls">
+        <button id="touch-duck" class="touch-btn">⬇️ Agacharse</button>
+        <button id="touch-jump" class="touch-btn primary">⬆️ Saltar</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Tip: Junta gemas doradas en cada partida para desbloquear Navidad (50💎), Halloween (100💎), Pascua (150💎) y más.</span>
+    </footer>
+  </main>
+
+  <!-- Themes Shop Modal -->
+  <div id="themes-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="themes-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="themes-title">🎨 Tienda de Temas y Skins</h2>
+          <p>Cambia el mundo, los obstáculos y la skin del dinosaurio.</p>
+        </div>
+        <div class="modal-header-right">
+          <div class="gem-bank-pill">
+            <span>💎</span>
+            <span id="modal-gem-bank">0</span>
+          </div>
+          <button id="btn-close-themes" class="icon-btn" aria-label="Cerrar">✖️</button>
+        </div>
+      </div>
+      <div id="themes-grid" class="themes-grid"></div>
+    </div>
+  </div>
+
+  <script src="game.js?v=4"></script>
+</body>
+</html>
